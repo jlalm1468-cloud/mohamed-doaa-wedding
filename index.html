@@ -41,7 +41,7 @@
     align-items: center;
     justify-content: center;
     z-index: 1000;
-    transition: opacity 0.9s ease, visibility 0.9s ease;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
     cursor: pointer;
     padding: 20px;
   }
@@ -50,6 +50,7 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+    display: none;
   }
 
   .envelope-wrapper {
@@ -57,8 +58,7 @@
     width: 320px;
     max-width: 90vw;
     height: 210px;
-    perspective: 1000px;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
   }
 
   .envelope {
@@ -85,7 +85,7 @@
     clip-path: polygon(0 0, 50% 100%, 100% 0);
     border-bottom: 1px solid var(--gold-light);
     transform-origin: top;
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.5s ease;
     z-index: 3;
   }
 
@@ -107,7 +107,7 @@
     font-size: 26px;
     box-shadow: 0 6px 18px rgba(168, 131, 59, 0.45);
     border: 2px solid rgba(255, 255, 255, 0.7);
-    transition: transform 0.5s ease, opacity 0.5s ease;
+    transition: transform 0.4s ease, opacity 0.4s ease;
   }
 
   .envelope.open .wax-seal {
@@ -139,12 +139,20 @@
   .open-hint {
     font-size: 16px;
     color: var(--text-muted);
-    animation: pulse 2s infinite;
+    margin-bottom: 14px;
   }
 
-  @keyframes pulse {
-    0%, 100% { transform: translateY(0); opacity: 0.75; }
-    50% { transform: translateY(-4px); opacity: 1; }
+  .open-action-btn {
+    background: var(--gold);
+    color: #FFF;
+    border: none;
+    padding: 10px 26px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(197, 160, 89, 0.3);
   }
 
   /* زر التحكم بالصوت */
@@ -174,28 +182,14 @@
     color: #FFF;
   }
 
-  .music-status-note {
-    position: fixed;
-    bottom: 68px;
-    left: 22px;
-    z-index: 900;
-    background: rgba(255, 255, 255, 0.95);
-    color: var(--text-muted);
-    border: 1px solid var(--gold-light);
-    padding: 6px 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    display: none;
-  }
-
   /* محتوى الدعوة */
   #invitation-content {
     max-width: 760px;
     margin: 0 auto;
     padding: 50px 20px 100px;
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 1s ease, transform 1s ease;
+    transform: translateY(15px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
   }
 
   #invitation-content.visible {
@@ -360,15 +354,13 @@
     <source src="wedding.mp3" type="audio/mpeg">
   </audio>
 
-  <div class="music-status-note" id="musicNote">ملف الصوت wedding.mp3 غير متاح أو لم يبدأ بعد</div>
-
-  <button class="music-btn" id="musicToggle" onclick="toggleMusic(event)" aria-label="تشغيل أو إيقاف الموسيقى">
+  <button class="music-btn" id="musicToggle" type="button" aria-label="تشغيل أو إيقاف الموسيقى">
     <span id="musicIcon">🔇</span>
     <span id="musicText">تشغيل الموسيقى</span>
   </button>
 
   <!-- شاشة الظرف -->
-  <div id="envelope-screen" onclick="openInvitation()">
+  <div id="envelope-screen" role="button" tabindex="0" aria-label="فتح الدعوة">
     <div class="envelope-wrapper">
       <div class="envelope" id="envelope">
         <div class="envelope-flap"></div>
@@ -380,6 +372,7 @@
       </div>
     </div>
     <p class="open-hint">اضغط لفتح الدعوة ✨</p>
+    <button class="open-action-btn" id="openBtn" type="button">فتح الدعوة</button>
   </div>
 
   <!-- محتوى الدعوة -->
@@ -396,71 +389,3 @@
       <div class="en-sub">MOHAMED ♥ DOAA • WEDDING INVITATION</div>
       <div class="gold-divider"></div>
       <p class="intro-text">
-        حضوركم يكتمل به الفرح وتزدان به الليلة، فأهلاً وسهلاً بكم جميعاً.
-      </p>
-    </section>
-
-    <section class="card">
-      <h2 class="section-title">موعد ومكان الحفل</h2>
-      <div class="details-grid">
-        <div class="detail-box">
-          <div class="detail-label">التاريخ</div>
-          <div class="detail-value">١٥ ديسمبر ٢٠٢٦</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-label">الوقت</div>
-          <div class="detail-value">٦:٠٠ مساءً</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-label">المكان</div>
-          <div class="detail-value">قرية خمسة الأنوار، بحر البقر</div>
-        </div>
-      </div>
-
-      <a class="map-btn"
-         href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%B1%D9%8A%D8%A9+%D8%AE%D9%85%D8%B3%D8%A9+%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B1+%D8%A8%D8%AD%D8%B1+%D8%A7%D9%84%D8%A8%D9%82%D8%B1"
-         target="_blank"
-         rel="noopener noreferrer">
-        📍 فتح الموقع على خرائط جوجل
-      </a>
-    </section>
-
-    <section class="card">
-      <h2 class="section-title">العد التنازلي ليوم الفرح</h2>
-      <div class="countdown">
-        <div class="time-box">
-          <span class="time-num" id="days">00</span>
-          <span class="time-label">يوم</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="hours">00</span>
-          <span class="time-label">ساعة</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="minutes">00</span>
-          <span class="time-label">دقيقة</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="seconds">00</span>
-          <span class="time-label">ثانية</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <p class="blessing-quote">
-        "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ"
-      </p>
-      <p class="footer-note">نتطلع للقائكم ومشاركتنا أسعد الأوقات</p>
-    </section>
-  </main>
-
-  <script>
-    const audio = document.getElementById('bgMusic');
-    const musicIcon = document.getElementById('musicIcon');
-    const musicText = document.getElementById('musicText');
-    const musicNote = document.getElementById('musicNote');
-    let isPlaying = false;
-    let isOpening = false;
-
-    function updateMusicUI(playing, noteMsg

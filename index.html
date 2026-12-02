@@ -1,162 +1,466 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دعوة زفاف - محمد ودعاء | MOHAMED ♥ DOAA</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background: #fbf8f2;
-            font-family: 'Cairo', sans-serif;
-            color: #1a1a1a;
-            text-align: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة فرح محمد ودعاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-cream: #FBF9F5;
+    --bg-card: #FFFFFF;
+    --gold: #C5A059;
+    --gold-light: #E5CFA3;
+    --text-dark: #2C2A29;
+    --text-muted: #7A7570;
+    --accent-soft: #F3EFE6;
+  }
 
-        #envelope-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #f3ede2; display: flex; justify-content: center; align-items: center;
-            z-index: 99999; transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-        .envelope-wrapper {
-            position: relative; width: 340px; height: 230px; background: #e6dfd5;
-            border-radius: 6px; box-shadow: 0 15px 35px rgba(140, 109, 51, 0.15);
-            cursor: pointer; transition: transform 0.5s ease;
-        }
-        .envelope-wrapper:hover { transform: scale(1.02); }
-        
-        .envelope-flap {
-            position: absolute; top: 0; left: 0; width: 0; height: 0;
-            border-left: 170px solid transparent; border-right: 170px solid transparent;
-            border-top: 120px solid #d4c5b9; transform-origin: top;
-            transition: transform 0.8s ease-in-out; z-index: 4;
-        }
-        .open-flap { transform: rotateX(180deg); z-index: 1; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-        .envelope-letter {
-            position: absolute; bottom: 10px; left: 15px; width: 310px; height: 190px;
-            background: #ffffff; border-radius: 4px; padding: 20px; text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 1s ease-in-out 0.4s;
-            z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center;
-        }
-        .pull-letter { transform: translateY(-130px) scale(1.05); z-index: 5; }
+  body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+    text-align: center;
+  }
 
-        .wax-seal {
-            position: absolute; top: 95px; left: 50%; transform: translateX(-50%);
-            width: 55px; height: 55px; background: #c5a059; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; color: #fff;
-            font-size: 1.3rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); border: 2px solid #fff;
-            z-index: 6; transition: opacity 0.3s;
-        }
+  /* شاشة الظرف المغلق */
+  #envelope-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #F7F3EA 0%, #EFE9DC 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+    cursor: pointer;
+    padding: 20px;
+  }
 
-        .main-content {
-            max-width: 650px; margin: 0 auto; padding: 40px 15px; position: relative; z-index: 2;
-            display: none; opacity: 0; transition: opacity 1s ease;
-        }
-        .main-content.show { display: block; opacity: 1; }
+  #envelope-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 
-        section {
-            background: #ffffff; margin: 40px 0; padding: 45px 25px; border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(197, 160, 89, 0.25);
-            position: relative; opacity: 0; transform: translateY(40px);
-            transition: all 0.8s ease-out; overflow: hidden;
-        }
-        section.visible { opacity: 1; transform: translateY(0); }
+  .envelope-wrapper {
+    position: relative;
+    width: 320px;
+    max-width: 90vw;
+    height: 210px;
+    perspective: 1000px;
+    margin-bottom: 30px;
+  }
 
-        section::after {
-            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.25), transparent);
-            transform: skewX(-25deg); animation: borderGlow 4s infinite;
-        }
-        @keyframes borderGlow {
-            0% { left: -100%; }
-            50%, 100% { left: 200%; }
-        }
+  .envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    border: 1px solid var(--gold-light);
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(44, 42, 41, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
 
-        .ornament-divider {
-            display: flex; align-items: center; justify-content: center; margin: 25px 0; color: #c5a059;
-            position: relative;
-        }
-        .ornament-divider::before, .ornament-divider::after {
-            content: ""; height: 2px; width: 110px;
-            background: linear-gradient(90deg, rgba(197,160,89,0), #c5a059, #fffdf0, #c5a059, rgba(197,160,89,0));
-            background-size: 250% 100%; margin: 0 15px;
-            animation: dividerShimmer 2.5s ease-in-out infinite;
-            box-shadow: 0 0 8px rgba(197, 160, 89, 0.6);
-        }
-        @keyframes dividerShimmer {
-            0% { background-position: 100% 0; opacity: 0.7; }
-            50% { background-position: -100% 0; opacity: 1; filter: brightness(1.3); }
-            100% { background-position: 100% 0; opacity: 0.7; }
-        }
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 115px;
+    background: #F4EFE6;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-bottom: 1px solid var(--gold-light);
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+  }
 
-        .bouquet-container {
-            width: 120px; height: 120px; margin: 0 auto 20px auto;
-            border-radius: 50%; overflow: hidden;
-            border: 3px solid #c5a059; box-shadow: 0 8px 20px rgba(197,160,89,0.3);
-            background: #fdfbf7; display: flex; align-items: center; justify-content: center;
-        }
-        .bouquet-container img { width: 100%; height: 100%; object-fit: cover; }
+  .envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+  }
 
-        .names-en { font-family: 'Cinzel', serif; color: #8c6d33; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-top: 5px; }
-        .basmala { font-family: 'Amiri', serif; font-size: 1.5rem; color: #8c6d33; margin-bottom: 10px; font-weight: bold; }
-        .quran-verse { font-family: 'Amiri', serif; font-size: 1.35rem; color: #1a1a1a; line-height: 2.2; margin-bottom: 20px; padding: 0 10px; }
-        .names { font-family: 'Amiri', serif; font-size: 2.6rem; color: #1a1a1a; margin: 15px 0; font-weight: 700; }
-        .section-title { font-family: 'Amiri', serif; font-size: 1.8rem; color: #8c6d33; margin-bottom: 8px; }
-        p { font-size: 1.05rem; line-height: 1.8; color: #333333; margin: 8px 0; }
-        .sub-en { font-size: 0.9rem; color: #666666; margin-bottom: 15px; }
-        
-        .invite-quotes-box {
-            background: #fbf8f2; padding: 18px; border-radius: 12px; margin: 20px auto;
-            border: 1px dashed #c5a059; max-width: 520px;
-        }
-        .invite-ar { font-family: 'Amiri', serif; font-size: 1.15rem; color: #8c6d33; margin-bottom: 8px; font-weight: bold; }
-        .invite-en { font-family: 'Cinzel', serif; font-size: 0.95rem; color: #555; line-height: 1.5; font-weight: 600; }
+  .wax-seal {
+    position: relative;
+    z-index: 4;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #D9B66E, #A8833B);
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 6px 18px rgba(168, 131, 59, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+  }
 
-        .details-box { background: #fbf8f2; padding: 20px; border-radius: 15px; margin-top: 15px; border: 1px solid rgba(197, 160, 89, 0.3); }
-        .map-btn { display: inline-block; margin-top: 20px; background: #c5a059; color: #ffffff; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 15px rgba(197,160,89,0.3); }
+  .envelope.open .wax-seal {
+    transform: scale(0.4);
+    opacity: 0;
+  }
 
-        .countdown-container { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
-        .countdown-box { background: #fbf8f2; padding: 12px 8px; border-radius: 12px; min-width: 70px; border: 1px solid #c5a059; }
-        .countdown-box span { display: block; font-size: 1.5rem; font-weight: 700; color: #8c6d33; }
-        .countdown-box small { font-size: 0.75rem; color: #555555; }
+  .envelope-names {
+    position: relative;
+    z-index: 2;
+    margin-top: 48px;
+  }
 
-        #music-control {
-            position: fixed; bottom: 20px; left: 20px; background: #c5a059; color: #ffffff; border: 2px solid #fff; padding: 8px 16px; border-radius: 25px; font-size: 0.95rem; font-weight: bold; cursor: pointer; z-index: 1000; display: none; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-    </style>
+  .envelope-names .ar-names {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .envelope-names .en-names {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .open-hint {
+    font-size: 16px;
+    color: var(--text-muted);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateY(0); opacity: 0.75; }
+    50% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  /* زر التحكم بالصوت */
+  .music-btn {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 900;
+    background: var(--bg-card);
+    color: var(--text-dark);
+    border: 1px solid var(--gold);
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .music-btn:hover {
+    background: var(--gold);
+    color: #FFF;
+  }
+
+  .music-status-note {
+    position: fixed;
+    bottom: 68px;
+    left: 22px;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--text-muted);
+    border: 1px solid var(--gold-light);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    display: none;
+  }
+
+  /* محتوى الدعوة */
+  #invitation-content {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 20px 100px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  #invitation-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid #EFEAE0;
+    border-radius: 20px;
+    padding: 40px 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 35px rgba(44, 42, 41, 0.04);
+  }
+
+  .gold-divider {
+    width: 90px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 22px auto;
+  }
+
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .intro-text {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .couple-names {
+    font-family: 'Amiri', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+    margin: 12px 0;
+  }
+
+  .couple-names span.amp {
+    color: var(--gold);
+    margin: 0 10px;
+    font-size: 38px;
+  }
+
+  .en-sub {
+    letter-spacing: 3px;
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 30px;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .detail-box {
+    background: var(--accent-soft);
+    border-radius: 14px;
+    padding: 20px 14px;
+    border: 1px solid #EAE3D5;
+  }
+
+  .detail-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .detail-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .time-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--gold-light);
+    border-radius: 14px;
+    padding: 16px 8px;
+  }
+
+  .time-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .time-label {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .map-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 28px;
+    background: var(--gold);
+    color: #FFF;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .map-btn:hover {
+    background: #B08B45;
+    transform: translateY(-2px);
+  }
+
+  .blessing-quote {
+    font-family: 'Amiri', serif;
+    font-size: 23px;
+    color: var(--text-dark);
+    font-style: italic;
+  }
+
+  .footer-note {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .couple-names { font-size: 36px; }
+    .countdown { gap: 8px; }
+    .time-num { font-size: 22px; }
+  }
+</style>
 </head>
 <body>
 
-    <div id="envelope-overlay" onclick="openEnvelopeAnimation()">
-        <div class="envelope-wrapper">
-            <div class="envelope-flap" id="envelopeFlap"></div>
-            <div class="wax-seal" id="waxSeal">💌</div>
-            
-            <div class="envelope-letter" id="envelopeLetter">
-                <div style="width: 45px; height: 45px; border-radius: 50%; overflow: hidden; margin-bottom: 4px; border: 1px solid #c5a059;">
-                    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=150&auto=format&fit=crop&q=80" alt="Bouquet" style="width:100%; height:100%; object-fit:cover;">
-                </div>
-                <div style="font-family:'Amiri'; color:#8c6d33; font-size:1.05rem; font-weight:bold;">دعوة زفاف</div>
-                <div style="font-family:'Cinzel'; font-size:0.9rem; font-weight:bold; color:#1a1a1a; letter-spacing:1px; margin-top:2px;">MOHAMED ♥ DOAA</div>
-                <div style="font-size:0.75rem; color:#888; margin-top:4px; font-weight:bold;">اضغط لفتح الدعوة ✨</div>
-            </div>
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="wedding.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-status-note" id="musicNote">ملف الصوت wedding.mp3 غير متاح أو لم يبدأ بعد</div>
+
+  <button class="music-btn" id="musicToggle" onclick="toggleMusic(event)" aria-label="تشغيل أو إيقاف الموسيقى">
+    <span id="musicIcon">🔇</span>
+    <span id="musicText">تشغيل الموسيقى</span>
+  </button>
+
+  <!-- شاشة الظرف -->
+  <div id="envelope-screen" onclick="openInvitation()">
+    <div class="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">💌</div>
+        <div class="envelope-names">
+          <div class="ar-names">محمد &amp; دعاء</div>
+          <div class="en-names">MOHAMED ♥ DOAA</div>
         </div>
+      </div>
     </div>
+    <p class="open-hint">اضغط لفتح الدعوة ✨</p>
+  </div>
 
-    <audio id="wedding-audio" loop preload="auto">
-        <source src="wedding.mp3" type="audio/mpeg">
-    </audio>
+  <!-- محتوى الدعوة -->
+  <main id="invitation-content">
+    <section class="card">
+      <div class="bismillah">بسم الله الرحمن الرحيم</div>
+      <p class="intro-text">
+        تتشرف أسرتا العروسين بدعوتكم لمشاركتنا فرحتنا الكبرى وأجمل لحظات العمر بمناسبة زفاف نجليهما
+      </p>
+      <div class="gold-divider"></div>
+      <h1 class="couple-names">
+        محمد <span class="amp">&amp;</span> دعاء
+      </h1>
+      <div class="en-sub">MOHAMED ♥ DOAA • WEDDING INVITATION</div>
+      <div class="gold-divider"></div>
+      <p class="intro-text">
+        حضوركم يكتمل به الفرح وتزدان به الليلة، فأهلاً وسهلاً بكم جميعاً.
+      </p>
+    </section>
 
-    <button id="music-control" onclick="toggleMusic()">
-        <span id="music-icon">🎵</span> <span id="music-text">تشغيل الموسيقى</span>
-    </button>
+    <section class="card">
+      <h2 class="section-title">موعد ومكان الحفل</h2>
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-label">التاريخ</div>
+          <div class="detail-value">١٥ ديسمبر ٢٠٢٦</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">الوقت</div>
+          <div class="detail-value">٦:٠٠ مساءً</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">المكان</div>
+          <div class="detail-value">قرية خمسة الأنوار، بحر البقر</div>
+        </div>
+      </div>
 
-    <div class="main-content" id="mainContent">
-        <section class="scroll-reveal">
-            <div class="bouquet-container">
-                <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=400&auto=format&fit=crop&q=80" alt="Luxury Flower Bouquet">
+      <a class="map-btn"
+         href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%B1%D9%8A%D8%A9+%D8%AE%D9%85%D8%B3%D8%A9+%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B1+%D8%A8%D8%AD%D8%B1+%D8%A7%D9%84%D8%A8%D9%82%D8%B1"
+         target="_blank"
+         rel="noopener noreferrer">
+        📍 فتح الموقع على خرائط جوجل
+      </a>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">العد التنازلي ليوم الفرح</h2>
+      <div class="countdown">
+        <div class="time-box">
+          <span class="time-num" id="days">00</span>
+          <span class="time-label">يوم</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="hours">00</span>
+          <span class="time-label">ساعة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-label">دقيقة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-label">ثانية</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="blessing-quote">
+        "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ"
+      </p>
+      <p class="footer-note">نتطلع للقائكم ومشاركتنا أسعد الأوقات</p>
+    </section>
+  </main>
+
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicText = document.getElementById('musicText');
+    const musicNote = document.getElementById('musicNote');
+    let isPlaying = false;
+    let isOpening = false;
+
+    function updateMusicUI(playing, noteMsg
